@@ -1,0 +1,134 @@
+module:
+  id: '14648'
+  name: Connectix Watermeter Gateway
+  title: ''
+  version: 0.1.0
+  version_date: '2026-03-14'
+  category: IOT Device Data
+  context: connectix_watermeter_gateway
+  description: |-
+    This Logic Node connects to the Connectix Watermeter Gateway and retrieves various data such as watermeter values, firmware information, and leak detection status.
+  note: ""
+  warning: ""
+  inputs:
+  - label: Gateway Host Address
+    init_value: connectix_watermeter.local
+    type: STRING
+    identifier: IN01_HOST
+    description: The host address of the Connectix Watermeter Gateway.
+    index: 1
+  - label: Gateway Port
+    init_value: 82
+    type: NUMBER
+    identifier: IN02_PORT
+    description: The port of the Connectix Watermeter Gateway.
+    index: 2
+  - label: Read Interval
+    init_value: 60
+    type: NUMBER
+    identifier: IN03_READ_INTERVAL
+    description: The interval at which the Connectix Watermeter Gateway reads data.
+    index: 3
+  outputs:
+  - label: MAC Address
+    init_value: '00_00_00_00_00_00'
+    type: STRING
+    identifier: OUT01_MAC_ADDRESS
+    sbc: false
+    description: The MAC address.
+    index: 1
+  - label: Gateway Model
+    init_value: connectix_watermeter_gateway_v1.0 - A
+    type: STRING
+    identifier: OUT02_MODEL
+    sbc: false
+    description: The name of the model.
+    index: 2
+  - label: Startup Time
+    init_value: 5-01-2026 06:03:16
+    type: STRING
+    identifier: OUT03_STARTUP_TIME
+    sbc: false
+    description: A timestamp of when the gateway started up.
+    index: 3
+  - label: Firmware Running
+    init_value: 03-07-2025 v1
+    type: STRING
+    identifier: OUT04_FIRMWARE_RUNNING
+    sbc: false
+    description: The current firmware version.
+    index: 4
+  - label: Firmware Available (Y/N)
+    init_value: 03-07-2025 v1
+    type: STRING
+    identifier: OUT05_FIRMWARE_AVAILABLE
+    sbc: false
+    description: The latest firmware available.
+    index: 5
+  - label: Firmware Update Available (0 = False, 1 = True)
+    init_value: 0
+    type: NUMBER
+    identifier: OUT06_FIRMWARE_UPDATE_AVAILABLE
+    sbc: false
+    description: Indication on availability of firmware update (0 = False, 1 = True).
+    index: 6
+  - label: WiFi RSSI
+    init_value: 0
+    type: NUMBER
+    identifier: OUT07_WIFI_RSSI
+    sbc: false
+    description: The WiFi signal strength (RSSI).
+    index: 7
+  - label: MQTT Configured (0 = False, 1 = True)
+    init_value: 0
+    type: NUMBER
+    identifier: OUT08_MQTT_CONFIGURED
+    sbc: false
+    description: Indication of whether MQTT is configured (0 = False, 1 = True).
+    index: 8
+  - label: Watermeter Pulse Factor
+    init_value: 0
+    type: NUMBER
+    identifier: OUT09_WATERMETER_PULSE_FACTOR
+    sbc: false
+    description: The pulse factor.
+    index: 9
+  - label: Watermeter Value
+    init_value: 0
+    type: NUMBER
+    identifier: OUT10_WATERMETER_VALUE
+    sbc: false
+    description: The latest current watermeter value read.
+    index: 10
+  - label: Watermeter Used Last Minute
+    init_value: 0.0
+    type: NUMBER
+    identifier: OUT11_WATERMETER_USED_LAST_MINUTE
+    sbc: false
+    description: The amount of water used in the last minute.
+    index: 11
+  - label: Watermeter Pulse Count
+    init_value: 0
+    type: NUMBER
+    identifier: OUT12_WATERMETER_PULSECOUNT
+    sbc: false
+    description: The total pulse count of the watermeter.
+    index: 12
+  - label: Leak Detected (0 = False, 1 = True)
+    init_value: 0
+    type: NUMBER
+    identifier: OUT13_LEAK_DETECT
+    sbc: false
+    description: Indication of whether a leak is detected (0 = False, 1 = True).
+    index: 13
+  scripts:
+  - filename: hsl3_14648_connectix_watermeter_gateway.py
+    folder: ''
+    index: 1
+  stores: []
+  timers:
+  - identifier: TIME01_READ_GATEWAY
+    description: The polling time for the gateway.
+    index: 1
+  translations: []
+  hsl_filename: 14648_connectix_watermeter_gateway.hsl

@@ -17,3 +17,9 @@ hsl3-connectix-watermeter-gateway = "hsl3_connectix_watermeter_gateway:main"
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "dotenv>=0.9.9",
+    "pyyaml>=6.0.3",
+]
