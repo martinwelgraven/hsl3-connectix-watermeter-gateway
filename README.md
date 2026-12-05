@@ -33,7 +33,7 @@ A logic node for the GIRA HomeServer that connects to the REST API of the Connec
 
 ### Requirements
 
-- Python 3.9.x (as installed on the HomeServer/FacilityServer itself)
+- Python 3.9.6 (as installed on the HomeServer/FacilityServer itself)
 - Package `requests`: `pip install requests`
 
 ### Setup
@@ -56,14 +56,17 @@ pip install requests
 ```python
 from hsl3.hsl3 import Hsl3Framework
 from hsl3.hsl3_wrapper import Hsl3WrapperModule
-from src.hsl3_14648_connectix_watermeter_gateway import LogicModule
+from hsl3_connectix_watermeter_gateway.hsl3_14648_connectix_watermeter_gateway import LogicModule
 
 # Create HSL3 instance
 hsl3fw = Hsl3Framework("14648_connectix_watermeter_gateway")
 logic_module = LogicModule(hsl3fw)
 
 # Create wrapper with configuration
-wrapper_node = Hsl3WrapperModule("src/config_connectix-watermeter-gateway.json", logic_module)
+wrapper_node = Hsl3WrapperModule(
+    "src/hsl3_connectix_watermeter_gateway/config_connectix_watermeter_gateway.yaml",
+    logic_module,
+)
 
 # Set input values
 wrapper_node.set_input_value("IN01_HOST", "connectix_watermeter.local")
@@ -77,26 +80,29 @@ wrapper_node.set_input_value("IN03_READ_INTERVAL", 60)
 python tests/test_14648_connectix_watermeter_gateway.py
 ```
 
-This connects to the gateway using the default host `connectix_watermeter.local` on port `82` and retrieves watermeter data.
+This runs the local test program. It uses the default gateway address and port and may make a live request to the gateway.
 
 ## Project Structure
 
 ```
 hsl3/                                          # Core HSL3 framework
 src/                                           # Logic node files
-├── config_connectix-watermeter-gateway.json   # Module configuration
-├── hsl3_14648_connectix_watermeter_gateway.py # Generated logic module
-├── 14648_connectix_watermeter_gateway.hsl     # HSL3 source file
-└── log14648.html                              # HTML information file
+└── hsl3_connectix_watermeter_gateway/
+    ├── __init__.py
+    ├── config_connectix_watermeter_gateway.yaml # Module configuration
+    ├── hsl3_14648_connectix_watermeter_gateway.py # Generated logic module
+    ├── 14648_connectix_watermeter_gateway.hsl  # HSL3 source file
+    ├── log14648.html                           # HTML information file
+    └── style.css                               # HTML documentation styles
 tests/                                         # Test suite
-└── test_14648_connectix_watermeter_gateway.py # Test and demo
+└── test_14648_connectix_watermeter_gateway.py # Local test and demo
 README.md
 LICENSE
 ```
 
 ## Configuration
 
-The module is configured through `src/config_connectix-watermeter-gateway.json`.
+The module is configured through `src/hsl3_connectix_watermeter_gateway/config_connectix_watermeter_gateway.yaml`.
 
 ### Inputs
 
@@ -179,7 +185,7 @@ This project is licensed under the GNU Affero General Public License v3.0 (AGPL-
 Contributions are welcome! Please ensure:
 
 - Code follows the existing structure and naming conventions
-- JSON configurations are properly formatted and validated
+- YAML and JSON configurations are properly formatted and validated
 - Tests pass before submitting pull requests
 - New features include corresponding documentation
 

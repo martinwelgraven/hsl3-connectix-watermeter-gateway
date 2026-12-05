@@ -4,18 +4,19 @@ import os
 import sys
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_DIR = os.path.join(ROOT_DIR, "src", "hsl3_connectix_watermeter_gateway")
 
 if ROOT_DIR not in sys.path:
 	sys.path.insert(0, ROOT_DIR)
-if os.path.join(ROOT_DIR, "src") not in sys.path:
-	sys.path.insert(0, os.path.join(ROOT_DIR, "src"))
+if SRC_DIR not in sys.path:
+	sys.path.insert(0, SRC_DIR)
 
 from hsl3.hsl3 import Hsl3Framework
 
 from hsl3.hsl3_wrapper import Hsl3WrapperModule
 from hsl3_connectix_watermeter_gateway.hsl3_14648_connectix_watermeter_gateway import LogicModule
 
-json_file = "config_connectix-watermeter-gateway.json"
+yaml_file = "config_connectix_watermeter_gateway.yaml"
 
 def main():
 
@@ -30,7 +31,7 @@ def main():
 	hsl3fw = Hsl3Framework("14648_connectix_watermeter_gateway")
 	logic_module = LogicModule(hsl3fw)
 
-	wrapper_node = Hsl3WrapperModule(os.path.join(ROOT_DIR, 'src', json_file), logic_module) # type: ignore
+	wrapper_node = Hsl3WrapperModule(os.path.join(SRC_DIR, yaml_file), logic_module) # type: ignore
 	
 	
 	

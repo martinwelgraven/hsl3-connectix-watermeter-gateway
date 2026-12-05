@@ -58,10 +58,19 @@ class LogicModule:
             inputs:  Hsl3Slots object containing input slot definition
         """
 
-        if inputs.changed('IN01_HOST') or inputs.changed('IN02_PORT'):  
-            self._get_data(inputs.value('IN01_HOST'), inputs.value('IN02_PORT'))
+        host_changed = inputs.changed('IN01_HOST')
+        port_changed = inputs.changed('IN02_PORT')
+        interval_changed = inputs.changed('IN03_READ_INTERVAL')
+
+        for key in ('IN01_HOST', 'IN02_PORT', 'IN03_READ_INTERVAL'):
+            value = inputs.value(key)
+            if value is not None:
+                self.input_values[key] = value
+
+        if host_changed or port_changed:
+            self._get_data(self.input_values['IN01_HOST'], self.input_values['IN02_PORT'])
         
-        elif inputs.changed('IN03_READ_INTERVAL'):
+        if interval_changed:
             self.fw.set_timer("TIME01_READ_GATEWAY", inputs.value('IN03_READ_INTERVAL'))
 
 
@@ -73,8 +82,11 @@ class LogicModule:
 
     def _get_data(self, host, port):
         """ Helper function to start the client with the given host and port """
-        host = self.input_values["IN01_HOST"].decode("ascii")
-        port = self.input_values["IN02_PORT"]
+        if isinstance(host, bytes):
+            host = host.decode("ascii")
+        elif not isinstance(host, str):
+            host = str(host)
+        port = int(port)
 
         url = f"http://{host}:{port}/{self.path}"
         print(f"Attempting to connect to watermeter gateway at {url}")
@@ -86,7 +98,7 @@ class LogicModule:
             else:
                 self.debug.log(f"Failed to connect, status code: {response.status_code}")
                 return {}
-        except requests.RequestException as e:
+        except (requests.RequestException, ValueError, TypeError) as e:
             self.debug.log(f"Error connecting to watermeter gateway: {e}")
             return {}
         
@@ -100,14 +112,21 @@ class LogicModule:
             if key in data:
                 value = data[key]
                 if key in ['mqtt_configured', 'leak_detect', 'firmware_update_available']:
-                    value = 1 if data[key].lower() in ['true', '1', 'yes'] else 0
+                    if isinstance(value, bool):
+                        value = 1 if value else 0
+                    elif isinstance(value, (int, float)):
+                        value = 1 if value != 0 else 0
+                    else:
+                        value = 1 if str(value).lower() in ['true', '1', 'yes', 'on'] else 0
                 elif key in ['startup_time', 'firmware_running','firmware_available']:
                     value = self._dateformat(value)
                 elif key in ['wifi_rssi', 'watermeter_value', 'watermeter_pulse_factor', 'watermeter_used_last_minute', 'watermeter_pulsecount']:
-                    if value.find(".") > -1:
-                        value = float(value)
-                    else:
+                    if isinstance(value, str):
+                        value = float(value) if "." in value or "e" in value.lower() else int(value)
+                    elif isinstance(value, bool):
                         value = int(value)
+                    elif not isinstance(value, (int, float)):
+                        value = 0
                     
 
                 if isinstance(value, str):
@@ -120,6 +139,8 @@ class LogicModule:
 
     def _dateformat(self, value) -> str:
         """ Helper function to convert date format if needed (not used in this example) """
+        if not isinstance(value, str):
+            value = str(value)
         if len(value) == 20:
             # 2026-01-05T06:03:16Z
             value = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").strftime("%d-%m-%Y %H:%M:%S")
