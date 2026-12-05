@@ -1,14 +1,18 @@
 module:
   id: '14648'
   name: Connectix Watermeter Gateway
-  title: ''
-  version: 0.1.0
-  version_date: '2026-03-14'
-  category: IOT Device Data
+  title: 14648 - Connectix Watermeter Gateway
+  version: 0.1.1
+  version_date: '2026-12-05'
+  category: IOT Devices
   context: connectix_watermeter_gateway
   description: |-
     This Logic Node connects to the Connectix Watermeter Gateway and retrieves various data such as watermeter values, firmware information, and leak detection status.
-  note: ""
+
+    Set the correct host and port for the Connectix Watermeter Gateway.
+  note: |2-
+
+    0.1.1 | 05-12-2026 | Updated help file
   warning: ""
   inputs:
   - label: Gateway Host Address
@@ -23,11 +27,11 @@ module:
     identifier: IN02_PORT
     description: The port of the Connectix Watermeter Gateway.
     index: 2
-  - label: Read Interval
+  - label: Read Interval (s)
     init_value: 60
     type: NUMBER
     identifier: IN03_READ_INTERVAL
-    description: The interval at which the Connectix Watermeter Gateway reads data.
+    description: The interval in seconds at which the Connectix Watermeter Gateway reads data.
     index: 3
   outputs:
   - label: MAC Address
