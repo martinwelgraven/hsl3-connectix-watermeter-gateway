@@ -13,7 +13,7 @@ if os.path.join(ROOT_DIR, "src") not in sys.path:
 from hsl3.hsl3 import Hsl3Framework
 
 from hsl3.hsl3_wrapper import Hsl3WrapperModule
-from hsl3_14648_connectix_watermeter_gateway import LogicModule
+from hsl3_connectix_watermeter_gateway.hsl3_14648_connectix_watermeter_gateway import LogicModule
 
 json_file = "config_connectix-watermeter-gateway.json"
 

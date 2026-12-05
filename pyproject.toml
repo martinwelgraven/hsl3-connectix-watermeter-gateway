@@ -1,0 +1,19 @@
+[project]
+name = "hsl3-connectix-watermeter-gateway"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Martin", email = "50510526+martinwelgraven@users.noreply.github.com" }
+]
+requires-python = "==3.9.6"
+dependencies = [
+    "requests>=2.32.5",
+]
+
+[project.scripts]
+hsl3-connectix-watermeter-gateway = "hsl3_connectix_watermeter_gateway:main"
+
+[build-system]
+requires = ["uv_build>=0.12.22,<0.13.0"]
+build-backend = "uv_build"
